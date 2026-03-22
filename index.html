@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张博闻 Bowen - 个人主页</title>
+    <style>
+        :root {
+            --primary-blue: #2c5282;
+            --bg-light: #f7fafc;
+            --tag-bg: #ebf4ff;
+            --tag-text: #2b6cb0;
+        }
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 40px 20px; background-color: #fff; }
+        
+        /* 语言切换按钮 */
+        .lang-switch { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        button { padding: 8px 16px; cursor: pointer; background: var(--primary-blue); color: white; border: none; border-radius: 20px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        /* 头部样式 */
+        header { margin-bottom: 30px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #1a202c; }
+        .tagline { border-left: 4px solid #3182ce; padding-left: 15px; color: #4a5568; font-size: 1.1rem; }
+
+        /* 顶部信息卡片 */
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1 row); gap: 15px; background: #f0f7ff; padding: 20px; border-radius: 15px; margin-bottom: 40px; }
+        .info-item { display: flex; flex-direction: column; }
+        .info-label { font-size: 0.85rem; color: #718096; margin-bottom: 5px; }
+        .info-value { font-weight: 600; font-size: 0.95rem; }
+
+        /* 章节标题样式 */
+        h2 { font-size: 1.5rem; display: flex; align-items: center; margin-top: 40px; margin-bottom: 20px; }
+        h2 span { margin-right: 10px; }
+
+        /* 个人简介盒子 */
+        .about-box { background: #fffdf5; border: 1px solid #fbd38d; border-left: 5px solid #f6ad55; padding: 20px; border-radius: 8px; }
+
+        /* 技能标签 */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-group { background: var(--tag-bg); color: var(--tag-text); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
+
+        /* 教育经历 */
+        .edu-item { margin-bottom: 20px; }
+        .edu-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px; }
+        .course-box { background: #f8fafc; padding: 15px; border-radius: 8px; border-left: 3px solid #cbd5e0; margin-top: 10px; font-size: 0.9rem; }
+
+        footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid #edf2f7; color: #a0aec0; font-size: 0.8rem; }
+
+        /* 语言控制逻辑 */
+        [lang="en"] { display: none; }
+        body.en-mode [lang="zh"] { display: none; }
+        body.en-mode [lang="en"] { display: block; }
+        body.en-mode .info-grid { grid-template-columns: 1fr 1fr 1.2fr; }
+    </style>
+</head>
+<body>
+
+<div class="lang-switch">
+    <button onclick="toggleLanguage()">Switch to English / 中文</button>
+</div>
+
+<header>
+    <h1 lang="zh">张博闻</h1>
+    <h1 lang="en">Bowen Zhang</h1>
+    <div class="tagline">
+        <span lang="zh">金融学 学士在读 · 公司金融、投资学、国际金融</span>
+        <span lang="en">Undergraduate in Finance · Corporate Finance, Investments, Int'l Finance</span>
+    </div>
+</header>
+
+<div class="info-grid">
+    <div class="info-item">
+        <span class="info-label">🏫 <span lang="zh">学校 / 专业</span><span lang="en">University / Major</span></span>
+        <span class="info-value" lang="zh">华东政法大学 商学院<br>金融学 学士在读</span>
+        <span class="info-value" lang="en">ECUPL Business School<br>B.S. in Finance</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">🔬 <span lang="zh">研究方向 / 职业方向</span><span lang="en">Research / Career</span></span>
+        <span class="info-value" lang="zh">公司金融、投资学、国际金融</span>
+        <span class="info-value" lang="en">Corporate Finance, Investments</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">📧 <span lang="zh">邮箱</span><span lang="en">Email</span></span>
+        <span class="info-value">bowenzha@163.com</span>
+    </div>
+</div>
+
+<section>
+    <h2><span>📌</span> <span lang="zh">个人简介</span><span lang="en">About Me</span></h2>
+    <div class="about-box">
+        <p lang="zh">金融学学士，具备扎实的金融理论功底与数据分析能力。熟练运用 Python、Stata 进行金融建模与实证研究，曾参与上市公司估值、信用风险预测等课题。拥有会计师事务所实习经历，擅长撰写批量审查数据与数据可视化。致力于将量化方法应用于金融决策，追求严谨的逻辑与可落地的价值。</p>
+        <p lang="en">Finance undergraduate with a solid foundation in financial theory and data analysis. Proficient in Python and Stata for financial modeling and empirical research. Experienced in projects like listed company valuation and credit risk prediction. Internship experience in accounting firms with expertise in data visualization and auditing. Dedicated to applying quantitative methods to financial decision-making.</p>
+    </div>
+</section>
+
+<section>
+    <h2><span>🛠️</span> <span lang="zh">技能</span><span lang="en">Skills</span></h2>
+    <div class="skills-container">
+        <div class="skill-group" lang="zh">金融分析：财务报表分析、公司估值、风险管理</div>
+        <div class="skill-group" lang="en">Finance: Financial Statement Analysis, Valuation, Risk Management</div>
+        
+        <div class="skill-group" lang="zh">数据分析：Python / MATLAB</div>
+        <div class="skill-group" lang="en">Data: Python / MATLAB</div>
+        
+        <div class="skill-group" lang="zh">计量与统计：Stata, R, 实证研究方法</div>
+        <div class="skill-group" lang="en">Statistics: Stata, R, Empirical Methods</div>
+        
+        <div class="skill-group" lang="zh">办公与写作：Excel, Word</div>
+        <div class="skill-group" lang="en">Office: Excel, Word</div>
+    </div>
+</section>
+
+<section>
+    <h2><span>🎓</span> <span lang="zh">教育经历 / 课程经历</span><span lang="en">Education & Courses</span></h2>
+    <div class="edu-item">
+        <div class="edu-header">
+            <span lang="zh">金融学 学士</span><span lang="en">B.S. in Finance</span>
+            <span>2023 - <span lang="zh">至今</span><span lang="en">Present</span></span>
+        </div>
+        <div lang="zh">华东政法大学 (ECUPL)</div>
+        <div lang="en">East China University of Political Science and Law</div>
+        <div class="course-box">
+            <span lang="zh">📖 核心课程：公司金融、公司并购、国际金融学、投资学、计量经济学</span>
+            <span lang="en">📖 Core Courses: Corporate Finance, M&A, International Finance, Investments, Econometrics</span>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p lang="zh">最后更新日期：2026年3月22日</p>
+    <p lang="en">Last Updated: Mar 2w, 2026</p>
+</footer>
+
+<script>
+    function toggleLanguage() {
+        document.body.classList.toggle('en-mode');
+    }
+</script>
+
+</body>
+</html>
